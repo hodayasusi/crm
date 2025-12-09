@@ -1,0 +1,44 @@
+.pai-input {
+    background: #F8F9FA;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.pai-input:focus {
+    border-color: var(--pai-burnt-orange, #F26A1B);
+    box-shadow: 0 0 0 3px rgba(242, 106, 27, 0.1);
+    background: white;
+}
+
+.pai-login-button {
+    background: linear-gradient(135deg, var(--pai-bright-red, #E0001B) 0%, var(--pai-burnt-orange, #F26A1B) 100%);
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(242, 106, 27, 0.3);
+}
+
+.pai-login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(224, 0, 27, 0.3);
+}
+
+.login-card {
+    background: var(--pai-pure-white, #FFFFFF);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--pai-border, #E5E7EB);
+}
+
+@media (max-width: 640px) {
+    .login-card {
+        padding: 1.5rem;
+        border: none;
+        box-shadow: none;
+    }
+}

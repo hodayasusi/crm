@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./pai-crm-backend
+      dockerfile: Dockerfile
+    command: ["npm", "run", "develop"]
+    env_file:
+      - ./pai-crm-backend/.env
+    volumes:
+      - ./pai-crm-backend:/srv/app:cached
+      - backend_node_modules:/srv/app/node_modules
+      - ./pai-crm-backend/public/uploads:/srv/app/public/uploads
+      - ./pai-crm-backend/.tmp:/srv/app/.tmp
+    ports:
+      - "1337:1337"
+    environment:
+      - NODE_ENV=development
+      # Optional: uncomment if file-change detection is unreliable on Windows
+      # - CHOKIDAR_USEPOLLING=true
+
+  frontend:
+    build:
+      context: ./pai-crm-frontend
+      dockerfile: Dockerfile
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+    volumes:
+      - ./pai-crm-frontend:/app:cached
+      - frontend_node_modules:/app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+
+volumes:
+  backend_node_modules:
+  frontend_node_modules:

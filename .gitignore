@@ -1,0 +1,26 @@
+# Node
+node_modules/
+npm-debug.log
+pnpm-lock.yaml
+package-lock.json
+
+# env
+.env
+.env.*
+
+# OS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Docker
+**/Dockerfile
+**/.dockerignore
+
+# Ignore uploaded files from the backend
+pai-crm-backend/public/uploads/
+
+# Ignore local Strapi temp and build artifacts
+pai-crm-backend/.tmp/
+pai-crm-backend/build/

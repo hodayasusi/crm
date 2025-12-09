@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./pai-crm-backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./pai-crm-backend/.env
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./pai-crm-backend/public/uploads:/srv/app/public/uploads
+      - ./pai-crm-backend/.tmp:/srv/app/.tmp
+
+  frontend:
+    build:
+      context: ./pai-crm-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+# Notes:
+# - This compose configuration assumes Strapi (backend) uses SQLite (the
+#   default in `pai-crm-backend/.env`). No external DB service is included.
+# - The backend maps `./pai-crm-backend/.tmp` and `./pai-crm-backend/public/uploads`
+#   so SQLite file and uploaded files persist on the host.
+# - If you later want to run Postgres or another DB, you can add a DB service
+#   and update `pai-crm-backend/.env` (set `DATABASE_CLIENT=postgres` and
+#   `DATABASE_HOST=<service-name>`).
